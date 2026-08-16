@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Maliaño Doner Kebab Pizzería</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#1b1c1c",
+                        "on-primary-fixed-variant": "#930010",
+                        "surface-container": "#f0eded",
+                        "inverse-on-surface": "#f3f0f0",
+                        "on-tertiary-container": "#fff3e1",
+                        "primary-container": "#d32f2f",
+                        "surface-tint": "#ba1a20",
+                        "surface": "#fcf9f8",
+                        "inverse-surface": "#303030",
+                        "surface-variant": "#e4e2e1",
+                        "secondary-fixed": "#ffdcc6",
+                        "on-primary-fixed": "#410003",
+                        "surface-container-high": "#eae7e7",
+                        "secondary-fixed-dim": "#ffb786",
+                        "on-primary-container": "#fff2f0",
+                        "tertiary-fixed": "#ffdf9e",
+                        "on-background": "#1b1c1c",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#311300",
+                        "surface-container-low": "#f6f3f2",
+                        "on-tertiary-fixed-variant": "#5b4300",
+                        "primary": "#af101a",
+                        "primary-fixed": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#fcf9f8",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#ffb3ac",
+                        "tertiary-container": "#8e6a00",
+                        "tertiary": "#705300",
+                        "tertiary-fixed-dim": "#fabd00",
+                        "primary-fixed-dim": "#ffb3ac",
+                        "surface-dim": "#dcd9d9",
+                        "on-surface-variant": "#5b403d",
+                        "on-secondary-fixed-variant": "#723600",
+                        "secondary": "#964900",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#5e2c00",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#fc820c",
+                        "outline-variant": "#e4beba",
+                        "outline": "#8f6f6c",
+                        "surface-container-highest": "#e4e2e1",
+                        "on-tertiary-fixed": "#261a00",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#fcf9f8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "12px",
+                        "gutter": "24px",
+                        "stack-md": "24px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "margin-desktop": "40px",
+                        "container-max": "1280px",
+                        "stack-lg": "48px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-md": ["Montserrat"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Montserrat"],
+                        "headline-sm": ["Montserrat"],
+                        "price-tag": ["Montserrat"],
+                        "label-md": ["Inter"],
+                        "display-lg-mobile": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "700" }],
+                        "price-tag": ["22px", { "lineHeight": "22px", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { scroll-behavior: smooth; }
+        .ambient-shadow-sm { box-shadow: 0px 4px 20px rgba(45, 45, 45, 0.08); }
+        .ambient-shadow-md { box-shadow: 0px 12px 32px rgba(45, 45, 45, 0.15); }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0px 12px 32px rgba(45, 45, 45, 0.15); }
+        .img-hover-zoom:hover img { transform: scale(1.05); }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md">
+<!-- TopNavBar -->
+<nav class="bg-surface/90 backdrop-blur-md dark:bg-surface-dim/90 fixed top-0 w-full z-50 border-b border-outline-variant/30 shadow-sm transition-transform duration-300" id="navbar">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop h-20">
+<div class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary dark:text-primary-fixed-dim tracking-tight">
+                Maliaño Doner Kebab Pizzería
+            </div>
+<div class="hidden md:flex gap-gutter items-center">
+<a class="text-secondary font-bold border-b-2 border-secondary pb-1" href="#menu">Menu</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#offers">Offers</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#about">About Us</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#reviews">Reviews</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#location">Location</a>
+<a class="bg-primary text-on-primary font-label-md text-label-md py-3 px-6 rounded-full hover:bg-surface-tint transition-colors duration-200 shadow-md" href="#order">Order Now</a>
+</div>
+<!-- Mobile Menu Toggle -->
+<button aria-label="Toggle Menu" class="md:hidden text-on-surface p-2">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="bg-cover bg-center w-full h-full" data-alt="A spectacular, high-resolution, close-up photograph of a mouth-watering mixed doner kebab overflowing with sizzling, perfectly roasted meats, crisp fresh lettuce, juicy red tomatoes, and generously drizzled with a creamy garlic yogurt sauce and a vibrant red chili sauce. The food is presented on a rustic wooden table, subtly lit with warm, inviting directional light that highlights the textures and vibrant colors. The background features a soft, atmospheric blur typical of a high-end food magazine editorial. Deep reds and warm orange tones dominate the palette, evoking a cozy, modern urban eatery setting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAkNEQhQccezBhQz6BTR1s1QjUoedgBz-ot-22muWYiKfjYwKuSv3xH6Bqk1nbmh0FIe_G2sy-NIznYnOP4bLj9fkrLFeUYkCpRfjnM53MfMeniYGBFoqgxI0xHwAPsiQSCFW7TYDcU9tWcgaBDCND9vAmjOhErFNyrsNpOpmdmVa4x2Tr0yz62dmHWMU0t1SNCb7a2h5Yx9ICuPNZO9fRDkuBy1gKBjt8Fpq71npSONGn8-Sev8Vg')"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-background/90 via-background/70 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop w-full py-stack-lg">
+<div class="max-w-2xl">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-stack-sm leading-tight drop-shadow-md">
+                    Maliaño Doner Kebab Pizzería
+                </h1>
+<p class="font-headline-md text-headline-md text-on-surface mb-stack-md">
+                    Auténtico sabor turco en Camargo
+                </p>
+<div class="flex flex-col sm:flex-row gap-stack-sm">
+<a class="inline-flex justify-center items-center bg-primary text-on-primary font-headline-sm text-headline-sm py-4 px-8 rounded-full shadow-lg hover:bg-surface-tint transition-all hover:-translate-y-1" href="#order">
+                        Pide ahora
+                    </a>
+<a class="inline-flex justify-center items-center bg-transparent border-2 border-secondary text-secondary font-headline-sm text-headline-sm py-4 px-8 rounded-full hover:bg-secondary/10 transition-colors" href="#menu">
+                        Ver menú
+                    </a>
+</div>
+</div>
+</div>
+</section>
+<!-- Trust Bar -->
+<section class="bg-surface-container py-stack-md border-b border-surface-variant">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter text-center">
+<div class="flex flex-col items-center">
+<div class="flex items-center text-tertiary-fixed-dim mb-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-headline-sm text-headline-sm text-on-surface ml-1">4.8</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">en Google</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-secondary mb-2 text-3xl">local_shipping</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">30-45 min</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Envío rápido</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-secondary mb-2 text-3xl">map</span>
+<span class="font-headline-sm text-headline-sm text-on-surface text-sm md:text-base">Zonas de reparto</span>
+<span class="font-label-md text-label-md text-on-surface-variant">CP: 39600, 39610, 39611, 39613</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-secondary mb-2 text-3xl">eco</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Frescos</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Ingredientes diarios</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-highest dark:bg-inverse-surface w-full mt-stack-lg">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-stack-md max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+<div class="col-span-1 md:col-span-2">
+<div class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim mb-4">
+                    Maliaño Doner Kebab Pizzería
+                </div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm mb-6">
+                    Llevando el auténtico sabor de Turquía y las mejores pizzas a tu mesa en Camargo. Ingredientes frescos, recetas tradicionales y entrega rápida.
+                </p>
+<div class="flex space-x-4">
+<a class="text-on-surface-variant hover:text-secondary transition-all" href="#">
+<span class="material-symbols-outlined">social_distance</span> <!-- Placeholder for social icons -->
+</a>
+<a class="text-on-surface-variant hover:text-secondary transition-all" href="#">
+<span class="material-symbols-outlined">share</span>
+</a>
+</div>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-4">Enlaces Rápidos</h4>
+<ul class="space-y-3">
+<li><a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-all" href="#">Privacy Policy</a></li>
+<li><a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-all" href="#">Terms of Service</a></li>
+<li><a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-all" href="#">Contact</a></li>
+<li><a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-all" href="#">Allergens</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-4">Contacto</h4>
+<ul class="space-y-3 font-body-md text-body-md text-on-surface-variant">
+<li class="flex items-start">
+<span class="material-symbols-outlined mr-2 text-primary">location_on</span>
+                        Calle Menéndez Pelayo 27, Camargo
+                    </li>
+<li class="flex items-center">
+<span class="material-symbols-outlined mr-2 text-primary">call</span>
+                        +34 942 00 00 00
+                    </li>
+<li class="flex items-center">
+<span class="material-symbols-outlined mr-2 text-primary">schedule</span>
+                        Lun-Dom: 12:00 - 24:00
+                    </li>
+</ul>
+</div>
+</div>
+<div class="border-t border-outline-variant/30 py-6 text-center">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                © 2024 Maliaño Doner Kebab Pizzería. All rights reserved.
+            </p>
+</div>
+</footer>
+</body></html>

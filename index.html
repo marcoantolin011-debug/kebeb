@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Maliaño Doner Kebab Pizzería | Auténtico sabor turco en Camargo</title>
+  <meta name="description" content="Pide online en Maliaño Doner Kebab Pizzería. Auténtico kebab turco, durum gigante, pizzas artesanas de masa madre y platos combinados. Reparto a domicilio en Maliaño, Muriedas y Camargo."/>
+  
+  <!-- Tailwind CSS CDN with Custom Tokens -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#fcf9f8",
+            "surface-dim": "#dcd9d9",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f6f3f2",
+            "surface-container": "#f0eded",
+            "surface-container-high": "#eae7e7",
+            "surface-container-highest": "#e4e2e1",
+            "on-surface": "#1b1c1c",
+            "on-surface-variant": "#5b403d",
+            "primary": "#af101a",
+            "primary-hover": "#8e0d14",
+            "primary-container": "#d32f2f",
+            "on-primary": "#ffffff",
+            "primary-fixed": "#ffdad6",
+            "primary-fixed-dim": "#ffb3ac",
+            "secondary": "#964900",
+            "secondary-container": "#fc820c",
+            "on-secondary": "#ffffff",
+            "tertiary": "#705300",
+            "tertiary-gold": "#fabd00",
+            "outline": "#8f6f6c",
+            "outline-variant": "#e4beba",
+            "background": "#fcf9f8"
+          },
+          fontFamily: {
+            "display": ["Montserrat", "sans-serif"],
+            "body": ["Inter", "sans-serif"]
+          },
+          spacing: {
+            "container-max": "1280px"
+          }
+        }
+      }
+    }
+  </script>
+  
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary/20 selection:text-primary">
+
+  <!-- ================= TOP NAVIGATION BAR ================= -->
+  <header class="bg-surface/95 backdrop-blur-md fixed top-0 w-full z-40 border-b border-outline-variant/30 transition-all duration-300" id="navbar">
+    <div class="max-w-container-max mx-auto px-4 sm:px-6 lg:px-8 h-20 flex justify-between items-center">
+      
+      <!-- Brand Logo -->
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-full bg-primary flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+          <span class="material-symbols-outlined text-2xl">local_pizza</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-extrabold text-lg sm:text-xl text-primary tracking-tight leading-tight">
+            Maliaño Doner Kebab
+          </span>
+          <span class="font-display font-bold text-xs text-secondary tracking-wider uppercase">
+            & Pizzería Artesanal
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-8 font-display text-sm font-semibold text-on-surface-variant">
+        <a href="#menu" class="hover:text-primary transition-colors">Menú</a>
+        <a href="#offers" class="hover:text-primary transition-colors flex items-center gap-1">
+          Ofertas <span class="bg-secondary-container text-white text-[10px] px-1.5 py-0.5 rounded-full uppercase font-bold">Top</span>
+        </a>
+        <a href="#delivery-check" class="hover:text-primary transition-colors">Reparto</a>
+        <a href="#about" class="hover:text-primary transition-colors">Nosotros</a>
+        <a href="#reviews" class="hover:text-primary transition-colors">Opiniones</a>
+        <a href="#contact" class="hover:text-primary transition-colors">Contacto</a>
+      </nav>
+
+      <!-- Cart Button & CTA -->
+      <div class="flex items-center gap-3 sm:gap-4">
+        <!-- Floating/Navbar Cart Trigger -->
+        <button class="cart-toggle-btn relative p-2.5 rounded-full bg-white border border-outline-variant/40 text-on-surface hover:text-primary hover:border-primary transition-all shadow-sm flex items-center gap-2" aria-label="Ver cesta de compra">
+          <span class="material-symbols-outlined text-2xl">shopping_bag</span>
+          <span class="cart-count-badge hidden absolute -top-1.5 -right-1.5 bg-primary text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-md">0</span>
+          <span class="hidden sm:inline font-display font-bold text-xs pr-1" id="nav-cart-total">Ver Cesta</span>
+        </button>
+
+        <a href="#menu" class="hidden sm:inline-flex btn-primary py-2.5 px-6 text-sm">
+          <span class="material-symbols-outlined text-base">restaurant_menu</span>
+          Pedir Ahora
+        </a>
+
+        <!-- Mobile Menu Hamburger -->
+        <button id="mobile-menu-toggle" class="lg:hidden p-2 rounded-xl text-on-surface hover:bg-surface-container transition-colors" aria-label="Abrir menú de navegación">
+          <span class="material-symbols-outlined text-3xl">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Menu (Drawer Dropdown) -->
+    <div id="mobile-nav-menu" class="hidden lg:hidden bg-white border-b border-outline-variant/30 px-6 py-4 shadow-lg animate-fadeIn">
+      <div class="flex flex-col gap-3 font-display font-bold text-base text-on-surface">
+        <a href="#menu" class="py-2 border-b border-surface-container hover:text-primary transition-colors">🍕 Ver Menú Completo</a>
+        <a href="#offers" class="py-2 border-b border-surface-container hover:text-primary transition-colors">🔥 Ofertas y Combos</a>
+        <a href="#delivery-check" class="py-2 border-b border-surface-container hover:text-primary transition-colors">🛵 Comprobar Reparto</a>
+        <a href="#about" class="py-2 border-b border-surface-container hover:text-primary transition-colors">👨‍🍳 Sobre Nosotros</a>
+        <a href="#reviews" class="py-2 border-b border-surface-container hover:text-primary transition-colors">⭐ Reseñas de Clientes</a>
+        <a href="#contact" class="py-2 hover:text-primary transition-colors">📍 Ubicación y Horarios</a>
+        
+        <div class="pt-3 flex flex-col gap-2">
+          <a href="tel:+34942250000" class="btn-secondary py-3 text-sm justify-center">
+            <span class="material-symbols-outlined">call</span>
+            Llamar: 942 25 00 00
+          </a>
+          <button class="cart-toggle-btn btn-primary py-3 text-sm justify-center">
+            <span class="material-symbols-outlined">shopping_cart</span>
+            Ver Cesta de Pedido
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO SECTION ================= -->
+    <section id="hero" class="relative min-h-[90vh] flex items-center pt-20 overflow-hidden bg-surface-container-highest">
+      <!-- High Resolution Hero Image with Warm Overlay -->
+      <div class="absolute inset-0 z-0">
+        <div class="bg-cover bg-center w-full h-full transform scale-105 filter brightness-95" 
+             style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAkNEQhQccezBhQz6BTR1s1QjUoedgBz-ot-22muWYiKfjYwKuSv3xH6Bqk1nbmh0FIe_G2sy-NIznYnOP4bLj9fkrLFeUYkCpRfjnM53MfMeniYGBFoqgxI0xHwAPsiQSCFW7TYDcU9tWcgaBDCND9vAmjOhErFNyrsNpOpmdmVa4x2Tr0yz62dmHWMU0t1SNCb7a2h5Yx9ICuPNZO9fRDkuBy1gKBjt8Fpq71npSONGn8-Sev8Vg')">
+        </div>
+        <!-- Atmospheric Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/85 to-transparent sm:w-3/4 lg:w-3/5"></div>
+      </div>
+
+      <div class="relative z-10 max-w-container-max mx-auto px-4 sm:px-6 lg:px-8 w-full py-16 sm:py-24">
+        <div class="max-w-xl">
+          
+          <!-- Live Status Badge -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-outline-variant/50 shadow-sm text-xs font-semibold text-on-surface mb-5 animate-pulse-subtle">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+            <span class="w-2 h-2 rounded-full bg-emerald-500 -ml-3.5"></span>
+            <span>Abierto hoy de 12:00 a 00:00 • Reparto en Camargo</span>
+          </div>
+
+          <!-- Main Title -->
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-primary leading-tight drop-shadow-sm mb-3">
+            Maliaño Doner Kebab Pizzería
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="font-display font-bold text-xl sm:text-2xl text-on-surface mb-4">
+            Auténtico sabor turco en Camargo
+          </p>
+
+          <p class="text-on-surface-variant text-base sm:text-lg mb-8 leading-relaxed font-normal">
+            Carne marinada asada al corte fino en el momento, pan turco de pita recién horneado, salsas caseras y pizzas artesanas de masa madre crujiente directas a tu mesa.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="#menu" class="btn-primary py-4 px-8 text-base shadow-lg hover:shadow-xl">
+              <span class="material-symbols-outlined text-xl">shopping_cart_checkout</span>
+              Pide ahora a domicilio
+            </a>
+            <a href="#menu" class="btn-secondary py-4 px-8 text-base bg-white/80 backdrop-blur-sm">
+              <span class="material-symbols-outlined text-xl">menu_book</span>
+              Ver menú completo
+            </a>
+          </div>
+
+          <!-- Quick badges -->
+          <div class="mt-8 flex flex-wrap items-center gap-4 text-xs font-medium text-on-surface-variant">
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-emerald-600 text-sm">verified</span> 100% Carne Halal</span>
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-secondary text-sm">bolt</span> Entrega en 30-45 min</span>
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-primary text-sm">local_shipping</span> Envío GRATIS +15€</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TRUST BAR ================= -->
+    <section class="bg-surface-container py-8 border-y border-outline-variant/30">
+      <div class="max-w-container-max mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          
+          <!-- Rating -->
+          <div class="flex flex-col items-center">
+            <div class="flex items-center text-amber-500 mb-1">
+              <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="font-display font-bold text-2xl text-on-surface ml-1.5">4.8</span>
+            </div>
+            <span class="font-display font-semibold text-xs text-on-surface-variant uppercase tracking-wider">en Google Reviews</span>
+            <span class="text-[11px] text-gray-500 mt-0.5">+500 clientes satisfechos</span>
+          </div>
+
+          <!-- Speed -->
+          <div class="flex flex-col items-center">
+            <span class="material-symbols-outlined text-secondary mb-1 text-3xl">local_shipping</span>
+            <span class="font-display font-bold text-2xl text-on-surface">30-45 min</span>
+            <span class="font-display font-semibold text-xs text-on-surface-variant uppercase tracking-wider">Envío Rápido</span>
+            <span class="text-[11px] text-gray-500 mt-0.5">Comida siempre caliente</span>
+          </div>
+
+          <!-- Delivery Zones -->
+          <div class="flex flex-col items-center">
+            <span class="material-symbols-outlined text-secondary mb-1 text-3xl">map</span>
+            <span class="font-display font-bold text-base sm:text-lg text-on-surface mt-1">Zonas de reparto</span>
+            <span class="font-display font-semibold text-xs text-on-surface-variant uppercase tracking-wider">CP: 39600, 39610, 39611</span>
+            <span class="text-[11px] text-gray-500 mt-0.5">Maliaño, Muriedas y Camargo</span>
+          </div>
+
+          <!-- Quality -->
+          <div class="flex flex-col items-center">
+            <span class="material-symbols-outlined text-emerald-600 mb-1 text-3xl">eco</span>
+            <span class="font-display font-bold text-2xl text-on-surface">Frescura</span>
+            <span class="font-display font-semibold text-xs text-on-surface-variant uppercase tracking-wider">Ingredientes Diarios</span>
+            <span class="text-[11px] text-gray-500 mt-0.5">Vegetales y carnes frescas</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SPECIAL OFFERS SECTION ================= -->
+    <section id="offers" class="py-16 sm:py-20 bg-surface">
+      <div class="max-w-container-max mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
+          <div>
+            <span class="text-xs font-display font-extrabold text-secondary uppercase tracking-widest bg-secondary/10 px-3 py-1 rounded-full">
+              Promociones Exclusivas
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-on-surface mt-2">
+              Ofertas y Menús Especiales
+            </h2>
+            <p class="text-on-surface-variant text-base mt-1">
+              Combos diseñados para disfrutar en solitario, en pareja o con toda la familia al mejor precio.
+            </p>
+          </div>
+          <div class="mt-4 md:mt-0">
+            <a href="#menu" class="font-display font-bold text-sm text-primary hover:text-primary-hover flex items-center gap-1">
+              Ver carta completa &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Offers Grid -->
+        <div id="offers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Dynamically Rendered by app.js -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= INTERACTIVE MENU SECTION ================= -->
+    <section id="menu" class="py-16 sm:py-20 bg-surface-container-low border-t border-outline-variant/30">
+      <div class="max-w-container-max mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header -->
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-display font-extrabold text-primary uppercase tracking-widest bg-primary/10 px-3 py-1 rounded-full">
+            Carta Digital
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-on-surface mt-2">
+            Nuestro Delicioso Menú
+          </h2>
+          <p class="text-on-surface-variant text-base mt-2">
+            Selecciona tu plato favorito y personalízalo a tu gusto con nuestras carnes marinadas, salsas caseras y extras.
+          </p>
+        </div>
+
+        <!-- Search & Dietary Bar -->
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-outline-variant/30 shadow-ambient-sm mb-8 flex flex-col md:flex-row gap-4 justify-between items-center">
+          
+          <!-- Search Box -->
+          <div class="relative w-full md:w-96">
+            <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xl">search</span>
+            <input type="text" id="search-input" placeholder="Buscar kebabs, pizzas, falafel, patatas..." class="w-full pl-11 pr-4 py-2.5 text-sm bg-surface-container-low rounded-xl border border-outline-variant/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary transition-all">
+          </div>
+
+          <!-- Dietary Filter Pills -->
+          <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
+            <span class="text-xs font-display font-bold text-on-surface-variant mr-1">Filtros:</span>
+            <button class="dietary-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-primary text-white transition-all shadow-sm" data-dietary="all">
+              Todos
+            </button>
+            <button class="dietary-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-outline-variant/40 text-on-surface hover:bg-surface-container transition-all" data-dietary="halal">
+              100% Halal
+            </button>
+            <button class="dietary-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-outline-variant/40 text-on-surface hover:bg-surface-container transition-all" data-dietary="vegetariano">
+              🌱 Vegetariano
+            </button>
+            <button class="dietary-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-outline-variant/40 text-on-surface hover:bg-surface-container transition-all" data-dietary="top">
+              ⭐ Populares
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="flex gap-2 overflow-x-auto pb-4 mb-8 no-scrollbar scroll-smooth">
+          <button class="category-tab active px-5 py-3 rounded-xl border border-outline-variant/40 text-sm" data-category="all">
+            🌟 Todo el Menú
+          </button>
+          <button class="category-tab px-5 py-3 rounded-xl border border-outline-variant/40 text-sm bg-white text-on-surface hover:bg-surface-container" data-category="kebab">
+            🥙 Döner & Dürums
+          </button>
+          <button class="category-tab px-5 py-3 rounded-xl border border-outline-variant/40 text-sm bg-white text-on-surface hover:bg-surface-container" data-category="pizzas">
+            🍕 Pizzas Artesanales
+          </button>
+          <button class="category-tab px-5 py-3 rounded-xl border border-outline-variant/40 text-sm bg-white text-on-surface hover:bg-surface-container" data-category="platos">
+            🍗 Platos Combinados
+          </button>
+          <button class="category-tab px-5 py-3 rounded-xl border border-outline-variant/40 text-sm bg-white text-on-surface hover:bg-surface-container" data-category="vegetariano">
+            🥗 Falafel & Vegetariano
+          </button>
+          <button class="category-tab px-5 py-3 rounded-xl border border-outline-variant/40 text-sm bg-white text-on-surface hover:bg-surface-container" data-category="raciones">
+            🍟 Raciones & Snacks
+          </button>
+          <button class="category-tab px-5 py-3 rounded-xl border border-outline-variant/40 text-sm bg-white text-on-surface hover:bg-surface-container" data-category="bebidas">
+            🥤 Bebidas & Postres
+          </button>
+        </div>
+
+        <!-- Menu Grid Container -->
+        <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <!-- Dynamically Loaded by app.js -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= DELIVERY ZONE CHECKER SECTION ================= -->
+    <section id="delivery-check" class="py-16 bg-surface border-t border-outline-variant/30">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-gradient-to-br from-surface-container to-surface-container-high p-8 sm:p-10 rounded-3xl border border-outline-variant/40 shadow-ambient-md text-center">
+          
+          <div class="w-14 h-14 rounded-2xl bg-primary text-white flex items-center justify-center mx-auto mb-4 shadow-md">
+            <span class="material-symbols-outlined text-3xl">pin_drop</span>
+          </div>
+
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-on-surface mb-2">
+            ¿Llegamos a tu casa? Comprueba tu reparto
+          </h2>
+          <p class="text-sm sm:text-base text-on-surface-variant max-w-lg mx-auto mb-6">
+            Repartimos a todo el municipio de Camargo (Maliaño, Muriedas, Herrera, Cacicedo, Revilla e Igollo). Introduce tu código postal o barrio.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+            <input type="text" id="zip-input" placeholder="Ej: 39600 o Maliaño..." class="flex-1 px-4 py-3 text-sm rounded-full border border-outline-variant bg-white focus:ring-2 focus:ring-primary focus:outline-none font-medium">
+            <button id="btn-check-zip" class="btn-primary py-3 px-7 text-sm font-bold">
+              Comprobar
+            </button>
+          </div>
+
+          <!-- Result Alert Container -->
+          <div id="zip-result" class="hidden mt-6 text-left max-w-md mx-auto animate-fadeIn">
+            <!-- Dynamically populated -->
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT US / TRADITION SECTION ================= -->
+    <section id="about" class="py-16 sm:py-20 bg-surface-container-low">
+      <div class="max-w-container-max mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          
+          <!-- Image Collage -->
+          <div class="relative">
+            <div class="rounded-3xl overflow-hidden shadow-ambient-lg border border-outline-variant/30">
+              <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=80" alt="Horno de leña y preparación de kebab artesanal" class="w-full h-96 object-cover">
+            </div>
+            
+            <div class="absolute -bottom-6 -right-4 sm:bottom-6 sm:-right-6 bg-white p-5 rounded-2xl shadow-ambient-md border border-outline-variant/30 max-w-xs">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary text-3xl">workspace_premium</span>
+                <div>
+                  <h4 class="font-display font-bold text-sm text-on-surface">Tradición & Pasión</h4>
+                  <p class="text-xs text-on-surface-variant">Recetas ancestrales y masa horneada al momento.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Text Content -->
+          <div>
+            <span class="text-xs font-display font-extrabold text-secondary uppercase tracking-widest bg-secondary/10 px-3 py-1 rounded-full">
+              Nuestra Historia
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-on-surface mt-2 mb-4 leading-tight">
+              El verdadero sabor del Kebab y la Pizza en el corazón de Maliaño
+            </h2>
+            <p class="text-on-surface-variant text-base mb-4 leading-relaxed">
+              En <strong>Maliaño Doner Kebab Pizzería</strong>, creemos que la comida rápida puede ser sinónimo de máxima calidad y frescura. Cada día marinamos nuestras carnes con una cuidada selección de especias orientales traídas directamente de Turquía.
+            </p>
+            <p class="text-on-surface-variant text-base mb-6 leading-relaxed">
+              Nuestras pizzas se elaboran con masa madre fermentada lentamente durante 24 horas y se hornean a alta temperatura para conseguir ese borde inflado y crujiente inconfundible. Además, nuestras salsas blanca de yogur y roja picante son 100% caseras.
+            </p>
+
+            <div class="grid grid-cols-2 gap-4 pt-2 border-t border-surface-container">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm">✓</span>
+                <span class="text-xs sm:text-sm font-semibold text-on-surface">Carne 100% Halal Certificada</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm">✓</span>
+                <span class="text-xs sm:text-sm font-semibold text-on-surface">Pan Pita & Dürum Horneados</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm">✓</span>
+                <span class="text-xs sm:text-sm font-semibold text-on-surface">Salsas Caseras Diarias</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm">✓</span>
+                <span class="text-xs sm:text-sm font-semibold text-on-surface">Reparto Propio Exprés</span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CUSTOMER REVIEWS SECTION ================= -->
+    <section id="reviews" class="py-16 sm:py-20 bg-surface">
+      <div class="max-w-container-max mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-10">
+          <div>
+            <span class="text-xs font-display font-extrabold text-tertiary uppercase tracking-widest bg-amber-500/10 px-3 py-1 rounded-full">
+              Opiniones Reales
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-on-surface mt-2">
+              Lo que dicen nuestros clientes
+            </h2>
+            <div class="flex items-center gap-2 mt-2">
+              <div class="flex text-amber-500">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+              </div>
+              <span class="text-sm font-bold text-on-surface">4.8 / 5.0</span>
+              <span class="text-xs text-gray-500">(Más de 500 valoraciones en Google)</span>
+            </div>
+          </div>
+
+          <button id="btn-open-review-modal" class="mt-4 sm:mt-0 btn-secondary py-2.5 px-5 text-sm font-bold">
+            <span class="material-symbols-outlined text-lg">rate_review</span>
+            Dejar una reseña
+          </button>
+        </div>
+
+        <!-- Reviews Grid -->
+        <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Dynamically populated by app.js -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= LOCATION & CONTACT SECTION ================= -->
+    <section id="contact" class="py-16 sm:py-20 bg-surface-container">
+      <div class="max-w-container-max mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          
+          <!-- Contact Details -->
+          <div class="bg-white p-8 rounded-3xl border border-outline-variant/30 shadow-ambient-sm flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-display font-extrabold text-primary uppercase tracking-widest bg-primary/10 px-3 py-1 rounded-full">
+                Encuéntranos
+              </span>
+              <h3 class="font-display font-extrabold text-2xl text-on-surface mt-2 mb-6">
+                Visítanos en Camargo
+              </h3>
+
+              <div class="space-y-4 text-sm text-on-surface-variant">
+                <div class="flex items-start gap-3">
+                  <span class="material-symbols-outlined text-primary text-xl mt-0.5">location_on</span>
+                  <div>
+                    <strong class="text-on-surface block">Dirección:</strong>
+                    Calle Menéndez Pelayo, 27, 39600 Maliaño, Cantabria
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-primary text-xl">call</span>
+                  <div>
+                    <strong class="text-on-surface block">Teléfono de pedidos:</strong>
+                    <a href="tel:+34942250000" class="text-primary hover:underline font-bold">+34 942 25 00 00</a>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-primary text-xl">chat</span>
+                  <div>
+                    <strong class="text-on-surface block">WhatsApp:</strong>
+                    <a href="https://wa.me/34942000000" target="_blank" class="text-emerald-600 hover:underline font-bold">+34 600 00 00 00</a>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3 pt-2">
+                  <span class="material-symbols-outlined text-primary text-xl mt-0.5">schedule</span>
+                  <div>
+                    <strong class="text-on-surface block">Horario ininterrumpido:</strong>
+                    Lunes a Domingo: 12:00 - 24:00<br/>
+                    <span class="text-xs text-emerald-600 font-bold">¡Servicio de cocina continuo!</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-surface-container flex flex-col gap-2">
+              <a href="https://maps.google.com/?q=Calle+Menendez+Pelayo+27+Maliano+Cantabria" target="_blank" class="btn-secondary py-2.5 text-xs justify-center font-bold">
+                <span class="material-symbols-outlined text-base">directions</span>
+                Cómo llegar con Google Maps
+              </a>
+              <a href="tel:+34942250000" class="btn-primary py-2.5 text-xs justify-center font-bold">
+                <span class="material-symbols-outlined text-base">call</span>
+                Llamar para encargar
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Map / Visual Location Card -->
+          <div class="lg:col-span-2 bg-white rounded-3xl overflow-hidden border border-outline-variant/30 shadow-ambient-sm relative flex flex-col min-h-[350px]">
+            <!-- Map Placeholder / Embed -->
+            <iframe 
+              title="Ubicación Maliaño Doner Kebab Pizzería"
+              class="w-full h-full min-h-[350px] border-0"
+              src="https://maps.google.com/maps?q=Calle%20Menendez%20Pelayo%2027,%20Malia%C3%B1o,%20Cantabria&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+              loading="lazy">
+            </iframe>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-surface-container-highest border-t border-outline-variant/40 pt-16 pb-8">
+    <div class="max-w-container-max mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        
+        <!-- Col 1: Brand -->
+        <div>
+          <div class="font-display font-extrabold text-xl text-primary mb-3">
+            Maliaño Doner Kebab Pizzería
+          </div>
+          <p class="text-sm text-on-surface-variant mb-5 leading-relaxed">
+            Llevando el auténtico sabor de Turquía y las mejores pizzas artesanas a tu mesa en Camargo. Ingredientes frescos, recetas tradicionales y entrega rápida.
+          </p>
+          <div class="flex items-center gap-3">
+            <a href="#" class="w-9 h-9 rounded-full bg-white text-on-surface hover:text-primary flex items-center justify-center shadow-sm border border-outline-variant/30 transition-colors" aria-label="Facebook">
+              <span class="material-symbols-outlined text-lg">public</span>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full bg-white text-on-surface hover:text-primary flex items-center justify-center shadow-sm border border-outline-variant/30 transition-colors" aria-label="Instagram">
+              <span class="material-symbols-outlined text-lg">photo_camera</span>
+            </a>
+            <a href="https://wa.me/34942000000" target="_blank" class="w-9 h-9 rounded-full bg-emerald-500 text-white hover:bg-emerald-600 flex items-center justify-center shadow-sm transition-colors" aria-label="WhatsApp">
+              <span class="material-symbols-outlined text-lg">chat</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2: Navigation -->
+        <div>
+          <h4 class="font-display font-bold text-sm text-on-surface mb-4 uppercase tracking-wider">Enlaces Rápidos</h4>
+          <ul class="space-y-2.5 text-sm text-on-surface-variant font-medium">
+            <li><a href="#menu" class="hover:text-primary transition-colors">Carta y Menú Digital</a></li>
+            <li><a href="#offers" class="hover:text-primary transition-colors">Ofertas y Combos Familiares</a></li>
+            <li><a href="#delivery-check" class="hover:text-primary transition-colors">Zonas de Envío a Domicilio</a></li>
+            <li><a href="#about" class="hover:text-primary transition-colors">Historia y Calidad Halal</a></li>
+            <li><a href="#reviews" class="hover:text-primary transition-colors">Opiniones de Clientes</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Information & Allergens -->
+        <div>
+          <h4 class="font-display font-bold text-sm text-on-surface mb-4 uppercase tracking-wider">Información Legal</h4>
+          <ul class="space-y-2.5 text-sm text-on-surface-variant font-medium">
+            <li><a href="#" class="hover:text-primary transition-colors">Política de Privacidad</a></li>
+            <li><a href="#" class="hover:text-primary transition-colors">Términos del Servicio</a></li>
+            <li><a href="#" class="hover:text-primary transition-colors">Información de Alérgenos</a></li>
+            <li><a href="#" class="hover:text-primary transition-colors">Certificación 100% Halal</a></li>
+            <li><a href="#" class="hover:text-primary transition-colors">Aviso Legal</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Payment Methods -->
+        <div>
+          <h4 class="font-display font-bold text-sm text-on-surface mb-4 uppercase tracking-wider">Formas de Pago</h4>
+          <p class="text-xs text-on-surface-variant mb-4">
+            Aceptamos pago en efectivo al repartidor, datáfono portátil (tarjetas contactless) y Bizum al hacer tu pedido.
+          </p>
+          <div class="flex flex-wrap gap-2 text-xs font-bold text-gray-700">
+            <span class="bg-white px-2.5 py-1.5 rounded-lg border border-outline-variant/30 shadow-sm flex items-center gap-1">💵 Efectivo</span>
+            <span class="bg-white px-2.5 py-1.5 rounded-lg border border-outline-variant/30 shadow-sm flex items-center gap-1">💳 Tarjeta / Contactless</span>
+            <span class="bg-white px-2.5 py-1.5 rounded-lg border border-outline-variant/30 shadow-sm flex items-center gap-1">📱 Bizum</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="border-t border-outline-variant/40 pt-8 text-center text-xs text-on-surface-variant">
+        <p>© 2024 Maliaño Doner Kebab Pizzería. Todos los derechos reservados. Diseñado para ofrecer la mejor experiencia gastronómica en Camargo.</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ================= SLIDE-OUT CART DRAWER ================= -->
+  <div id="cart-drawer-overlay" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 transition-opacity duration-300 opacity-0">
+    <div id="cart-drawer" class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl z-50 flex flex-col transform translate-x-full transition-transform duration-300 ease-in-out" onclick="event.stopPropagation()">
+      
+      <!-- Cart Header -->
+      <div class="p-5 border-b border-surface-container flex items-center justify-between bg-surface">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-2xl">shopping_cart</span>
+          <h3 class="font-display font-extrabold text-lg text-on-surface">Tu Pedido</h3>
+        </div>
+        <button id="cart-close-btn" class="p-1.5 rounded-full text-gray-400 hover:text-on-surface hover:bg-surface-container transition-colors">
+          <span class="material-symbols-outlined text-2xl">close</span>
+        </button>
+      </div>
+
+      <!-- Delivery / Pickup Toggle -->
+      <div class="p-4 bg-surface-container-low border-b border-surface-container">
+        <div class="grid grid-cols-2 gap-2 bg-surface-container p-1 rounded-xl">
+          <button class="delivery-type-toggle py-2 px-3 rounded-lg text-xs font-display font-bold text-white bg-primary transition-all flex items-center justify-center gap-1.5" data-type="delivery">
+            <span class="material-symbols-outlined text-sm">moped</span>
+            A Domicilio
+          </button>
+          <button class="delivery-type-toggle py-2 px-3 rounded-lg text-xs font-display font-bold text-on-surface hover:bg-white/60 transition-all flex items-center justify-center gap-1.5" data-type="pickup">
+            <span class="material-symbols-outlined text-sm">storefront</span>
+            Recoger Local
+          </button>
+        </div>
+
+        <!-- Free Delivery Progress Bar -->
+        <div class="mt-3">
+          <div class="flex justify-between text-xs text-on-surface-variant mb-1" id="free-delivery-text">
+            Te faltan <strong>15.00€</strong> para <strong>ENVÍO GRATIS</strong>
+          </div>
+          <div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+            <div id="free-delivery-bar" class="bg-emerald-500 h-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cart Items List (Scrollable) -->
+      <div class="flex-1 overflow-y-auto p-4 space-y-3">
+        <!-- Empty State -->
+        <div id="empty-cart-state" class="py-16 text-center text-on-surface-variant flex flex-col items-center">
+          <div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center text-gray-400 mb-3">
+            <span class="material-symbols-outlined text-3xl">remove_shopping_cart</span>
+          </div>
+          <h4 class="font-display font-bold text-base text-on-surface">Tu cesta está vacía</h4>
+          <p class="text-xs text-gray-500 mt-1 max-w-xs">Añade deliciosos kebabs, pizzas y acompañamientos para empezar.</p>
+          <a href="#menu" onclick="document.getElementById('cart-close-btn').click();" class="btn-secondary py-2 px-5 text-xs font-bold mt-4">
+            Explorar el Menú
+          </a>
+        </div>
+
+        <!-- Items Container -->
+        <div id="cart-items" class="space-y-3">
+          <!-- Dynamically populated by app.js -->
+        </div>
+      </div>
+
+      <!-- Cart Footer & Actions -->
+      <div id="cart-actions-container" class="hidden p-5 border-t border-surface-container bg-surface space-y-3">
+        <!-- Summary breakdown -->
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-on-surface-variant">
+            <span>Subtotal</span>
+            <span id="cart-subtotal" class="font-semibold text-on-surface">0.00€</span>
+          </div>
+          <div class="flex justify-between text-on-surface-variant">
+            <span>Gastos de envío</span>
+            <span id="cart-delivery-cost" class="font-semibold text-on-surface">2.00€</span>
+          </div>
+          <div class="flex justify-between text-base font-display font-extrabold text-on-surface pt-2 border-t border-surface-container">
+            <span>Total a pagar</span>
+            <span id="cart-total" class="text-primary text-xl">0.00€</span>
+          </div>
+        </div>
+
+        <!-- Checkout Buttons -->
+        <div class="flex flex-col gap-2 pt-2">
+          <!-- Direct WhatsApp Ordering -->
+          <button id="btn-order-whatsapp" class="btn-whatsapp w-full py-3 text-sm">
+            <span class="material-symbols-outlined text-xl">chat</span>
+            Pedir directo por WhatsApp
+          </button>
+          
+          <!-- Online Form Checkout -->
+          <button id="btn-checkout-online" class="btn-primary w-full py-3 text-sm">
+            <span class="material-symbols-outlined text-xl">credit_card</span>
+            Finalizar Pedido Online
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= CUSTOMIZATION MODAL ================= -->
+  <div id="customization-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-4">
+    <div id="customization-modal-backdrop" class="modal-backdrop fixed inset-0"></div>
+    
+    <div class="relative bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl z-10 animate-fadeIn" onclick="event.stopPropagation()">
+      
+      <!-- Modal Header -->
+      <div class="relative h-44 bg-surface-container flex-shrink-0">
+        <img id="custom-item-img" src="" alt="Plato" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+        
+        <button id="custom-modal-close" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/80 backdrop-blur-md text-on-surface flex items-center justify-center hover:bg-white transition-colors">
+          <span class="material-symbols-outlined text-lg">close</span>
+        </button>
+
+        <div class="absolute bottom-3 left-4 right-4 text-white">
+          <h3 id="custom-item-title" class="font-display font-extrabold text-xl leading-tight">Personalizar Plato</h3>
+          <p id="custom-item-desc" class="text-xs text-gray-200 line-clamp-1 mt-0.5"></p>
+        </div>
+      </div>
+
+      <!-- Modal Body (Scrollable Form) -->
+      <div id="custom-options-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+        <!-- Dynamically populated options (Meats, Sauces, Extras, Notes) -->
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-4 border-t border-surface-container bg-surface flex items-center justify-between gap-4">
+        <div>
+          <span class="text-xs text-gray-500 block">Total con extras:</span>
+          <span id="custom-modal-total-price" class="font-display font-extrabold text-2xl text-primary">0.00€</span>
+        </div>
+        
+        <button id="custom-modal-add-btn" class="btn-primary py-3 px-6 text-sm font-bold flex-1">
+          <span class="material-symbols-outlined text-lg">add_shopping_cart</span>
+          Añadir al pedido
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= ONLINE CHECKOUT MODAL ================= -->
+  <div id="checkout-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-4">
+    <div class="modal-backdrop fixed inset-0" onclick="document.getElementById('checkout-modal-close').click();"></div>
+    
+    <div class="relative bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl z-10 animate-fadeIn" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-center mb-6">
+        <div>
+          <h3 class="font-display font-extrabold text-2xl text-on-surface">Datos de Entrega</h3>
+          <p class="text-xs text-on-surface-variant">Completa tus datos para enviar tu pedido a la cocina.</p>
+        </div>
+        <button id="checkout-modal-close" class="p-1.5 rounded-full text-gray-400 hover:text-on-surface">
+          <span class="material-symbols-outlined text-2xl">close</span>
+        </button>
+      </div>
+
+      <form id="checkout-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-display font-bold text-on-surface mb-1">Nombre y Apellidos *</label>
+          <input type="text" name="name" required placeholder="Ej: Marcos García" class="w-full text-sm p-3 rounded-xl border border-outline-variant bg-surface focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-display font-bold text-on-surface mb-1">Teléfono móvil *</label>
+            <input type="tel" name="phone" required placeholder="Ej: 612 34 56 78" class="w-full text-sm p-3 rounded-xl border border-outline-variant bg-surface focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary">
+          </div>
+          <div>
+            <label class="block text-xs font-display font-bold text-on-surface mb-1">Código Postal</label>
+            <input type="text" name="zip" placeholder="39600" value="39600" class="w-full text-sm p-3 rounded-xl border border-outline-variant bg-surface focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-display font-bold text-on-surface mb-1">Dirección completa y Piso/Puerta *</label>
+          <input type="text" name="address" required placeholder="Ej: Calle Menéndez Pelayo, 15, 2º B, Maliaño" class="w-full text-sm p-3 rounded-xl border border-outline-variant bg-surface focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary">
+        </div>
+
+        <div>
+          <label class="block text-xs font-display font-bold text-on-surface mb-1">Forma de Pago *</label>
+          <select name="payment" class="w-full text-sm p-3 rounded-xl border border-outline-variant bg-surface focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary font-medium">
+            <option value="Efectivo al repartidor">💵 Efectivo al recibir el pedido</option>
+            <option value="Tarjeta / Contactless">💳 Tarjeta bancaria al repartidor (Datáfono)</option>
+            <option value="Bizum al recibir">📱 Bizum al número del restaurante</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-display font-bold text-on-surface mb-1">Observaciones para el repartidor (opcional)</label>
+          <textarea name="notes" rows="2" placeholder="Ej: Timbre averiado, llamar al móvil al llegar..." class="w-full text-sm p-3 rounded-xl border border-outline-variant bg-surface focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+        </div>
+
+        <div class="pt-4 border-t border-surface-container flex items-center justify-between">
+          <div>
+            <span class="text-xs text-gray-500 block">Total del pedido:</span>
+            <span id="checkout-modal-total" class="font-display font-extrabold text-2xl text-primary">0.00€</span>
+          </div>
+          <button type="submit" class="btn-primary py-3 px-7 text-sm font-bold">
+            Confirmar y Enviar Pedido
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= ORDER CONFIRMATION & LIVE TRACKER MODAL ================= -->
+  <div id="tracker-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-4">
+    <div class="modal-backdrop fixed inset-0"></div>
+    
+    <div class="relative bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl z-10 text-center animate-fadeIn" onclick="event.stopPropagation()">
+      
+      <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
+        <span class="material-symbols-outlined text-3xl">check_circle</span>
+      </div>
+
+      <span class="text-xs font-display font-bold text-secondary uppercase tracking-wider">¡Pedido Confirmado!</span>
+      <h3 class="font-display font-extrabold text-2xl text-on-surface mt-1">Ticket #<span id="tracker-ticket">MK-849201</span></h3>
+      <p class="text-xs text-on-surface-variant mt-1">Gracias <strong id="tracker-customer-name">Cliente</strong>. Estamos preparando tu comida con el máximo cariño.</p>
+
+      <!-- Live Stepper Tracker -->
+      <div class="my-8 space-y-4 text-left">
+        
+        <div class="flex items-center gap-3">
+          <div id="track-step-1" class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs flex-shrink-0 transition-colors">
+            1
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-sm text-on-surface">Pedido Recibido</h4>
+            <p class="text-[11px] text-gray-500">Registrado en nuestro sistema de cocina</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div id="track-step-2" class="w-8 h-8 rounded-full bg-surface-container text-gray-400 flex items-center justify-center font-bold text-xs flex-shrink-0 transition-colors">
+            2
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-sm text-on-surface">En Cocina (Horneando y Cortando)</h4>
+            <p class="text-[11px] text-gray-500">Preparación de carne y masa artesana</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div id="track-step-3" class="w-8 h-8 rounded-full bg-surface-container text-gray-400 flex items-center justify-center font-bold text-xs flex-shrink-0 transition-colors">
+            3
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-sm text-on-surface">Repartidor en Camino</h4>
+            <p class="text-[11px] text-gray-500">Directo a <span id="tracker-address">tu dirección</span></p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div id="track-step-4" class="w-8 h-8 rounded-full bg-surface-container text-gray-400 flex items-center justify-center font-bold text-xs flex-shrink-0 transition-colors">
+            4
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-sm text-on-surface">¡Entregado y Caliente!</h4>
+            <p class="text-[11px] text-gray-500">Listo para disfrutar</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Estimated Time Box -->
+      <div class="bg-surface-container p-4 rounded-2xl mb-6 flex justify-between items-center text-sm">
+        <div class="text-left">
+          <span class="text-xs text-gray-500 block">Tiempo estimado:</span>
+          <span class="font-display font-bold text-primary text-base">30 - 45 minutos</span>
+        </div>
+        <div class="text-right">
+          <span class="text-xs text-gray-500 block">Total abonar:</span>
+          <span id="tracker-total" class="font-display font-bold text-on-surface text-base">0.00€</span>
+        </div>
+      </div>
+
+      <button id="tracker-modal-close" class="btn-primary w-full py-3 text-sm font-bold">
+        Entendido, volver a la página
+      </button>
+
+    </div>
+  </div>
+
+  <!-- ================= ADD REVIEW MODAL ================= -->
+  <div id="review-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-4">
+    <div class="modal-backdrop fixed inset-0" onclick="document.getElementById('review-modal-close').click();"></div>
+    
+    <div class="relative bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl z-10 animate-fadeIn" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-center mb-5">
+        <h3 class="font-display font-extrabold text-xl text-on-surface">Dejar Reseña</h3>
+        <button id="review-modal-close" class="text-gray-400 hover:text-on-surface">
+          <span class="material-symbols-outlined text-2xl">close</span>
+        </button>
+      </div>
+
+      <form id="review-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-display font-bold text-on-surface mb-1">Tu Nombre</label>
+          <input type="text" id="review-name" required placeholder="Ej: Alberto R." class="w-full text-sm p-3 rounded-xl border border-outline-variant bg-surface focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary">
+        </div>
+
+        <div>
+          <label class="block text-xs font-display font-bold text-on-surface mb-1">Puntuación</label>
+          <select id="review-rating" class="w-full text-sm p-3 rounded-xl border border-outline-variant bg-surface focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary font-medium">
+            <option value="5">⭐⭐⭐⭐⭐ 5 Estrellas (Excelente)</option>
+            <option value="4">⭐⭐⭐⭐ 4 Estrellas (Muy bueno)</option>
+            <option value="3">⭐⭐⭐ 3 Estrellas (Correcto)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-display font-bold text-on-surface mb-1">Tu Comentario</label>
+          <textarea id="review-comment" required rows="3" placeholder="Cuéntanos qué tal estaba la comida, la rapidez del reparto..." class="w-full text-sm p-3 rounded-xl border border-outline-variant bg-surface focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary w-full py-3 text-sm font-bold">
+          Publicar Reseña
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notifications Container -->
+  <div id="toast-container"></div>
+
+  <!-- App Script -->
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "name": "maliano-kebab-pizzeria",
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/$1"
+    }
+  ]
+}
